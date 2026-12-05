@@ -122,7 +122,7 @@ if(H){
   H.addEventListener('touchstart',hT,{passive:true});H.addEventListener('touchmove',hT,{passive:true});
   H.addEventListener('touchend',function(){idle=true},{passive:true});
   function tick(now){
-    if(idle||now-last>2600){var k=(now-t0)/1000;tx=.62+.22*Math.sin(k*.45);ty=.5+.2*Math.sin(k*.7)}
+    if(idle||now-last>2600){var TL=window.SidTilt;if(TL&&TL.on&&now-TL.t<600){tx=TL.x;ty=TL.y}else{var k=(now-t0)/1000;tx=.62+.22*Math.sin(k*.45);ty=.5+.2*Math.sin(k*.7)}}
     var e=reduce?1:.12;x+=(tx-x)*e;y+=(ty-y)*e;r+=(tr-r)*.08;
     lens.style.setProperty('--x',(x*100)+'%');lens.style.setProperty('--y',(y*100)+'%');lens.style.setProperty('--r',r+'px');
     if(!reduce)requestAnimationFrame(tick);
