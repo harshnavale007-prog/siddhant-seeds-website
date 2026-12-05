@@ -178,7 +178,7 @@ if(H){
     if(seeds.length)requestAnimationFrame(step);else{running=false;ctx.clearRect(0,0,W,Hh)}
   }
   H.addEventListener('click',function(e){if(e.target.closest('a,button'))return;var b=H.getBoundingClientRect();
-    if(!reduce){sow(e.clientX-b.left,e.clientY-b.top);if(window.SidBuzz)SidBuzz(18)}
+    sow(e.clientX-b.left,e.clientY-b.top);if(window.SidBuzz)SidBuzz(18);
     tx=(e.clientX-b.left)/b.width;ty=(e.clientY-b.top)/b.height;last=performance.now();idle=false;});
 }
 
