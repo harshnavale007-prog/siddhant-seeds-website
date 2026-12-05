@@ -132,20 +132,48 @@ if(H){
   var cv=H.querySelector('.lh-seeds'),ctx=cv.getContext('2d'),W=0,Hh=0,dpr=Math.min(2,window.devicePixelRatio||1),seeds=[],running=false;
   function size(){W=H.clientWidth;Hh=H.clientHeight;cv.width=W*dpr;cv.height=Hh*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
   size();addEventListener('resize',size);
-  var COL=['#ffd54a','#e2a925','#c8ee6a','#f3e3b0'];
+  /* a red onion, drawn once to an offscreen canvas and reused */
+  var ONION=(function(){
+    var S=160,c=document.createElement('canvas');c.width=S;c.height=S*1.3;var g=c.getContext('2d'),r=S*.42,cx=S/2,cy=S*.72;
+    g.translate(cx,cy);
+    g.strokeStyle='#ead9b8';g.lineWidth=2.2;g.lineCap='round';
+    for(var k=-3;k<=3;k++){g.beginPath();g.moveTo(k*4,r*.9);g.quadraticCurveTo(k*7,r*1.08,k*9+(k%2)*4,r*1.22);g.stroke()}
+    function body(){g.beginPath();g.moveTo(0,-r*1.32);
+      g.bezierCurveTo(r*.18,-r*1.05,r*1.12,-r*.72,r*1.04,r*.12);
+      g.bezierCurveTo(r*.98,r*.72,r*.42,r*.98,0,r*.98);
+      g.bezierCurveTo(-r*.42,r*.98,-r*.98,r*.72,-r*1.04,r*.12);
+      g.bezierCurveTo(-r*1.12,-r*.72,-r*.18,-r*1.05,0,-r*1.32);g.closePath()}
+    body();var gr=g.createRadialGradient(-r*.35,-r*.3,r*.1,0,0,r*1.15);
+    gr.addColorStop(0,'#f0587f');gr.addColorStop(.45,'#b8173f');gr.addColorStop(1,'#5c0822');g.fillStyle=gr;g.fill();
+    g.save();body();g.clip();
+    g.strokeStyle='rgba(255,190,210,.38)';g.lineWidth=1.6;
+    for(var q=-4;q<=4;q++){var x=q*r*.24;g.beginPath();g.moveTo(x*.15,-r*1.25);g.bezierCurveTo(x*1.15,-r*.6,x*1.2,r*.4,x*.25,r*.98);g.stroke()}
+    g.fillStyle='rgba(255,255,255,.32)';g.beginPath();g.ellipse(-r*.42,-r*.38,r*.2,r*.42,-.5,0,Math.PI*2);g.fill();
+    g.fillStyle='rgba(40,0,10,.25)';g.beginPath();g.ellipse(r*.5,r*.45,r*.55,r*.45,.4,0,Math.PI*2);g.fill();
+    g.restore();
+    g.fillStyle='#7d1832';g.beginPath();g.moveTo(-r*.13,-r*1.18);g.quadraticCurveTo(0,-r*1.5,r*.05,-r*1.72);g.quadraticCurveTo(r*.14,-r*1.45,r*.13,-r*1.18);g.closePath();g.fill();
+    g.strokeStyle='#c9a46a';g.lineWidth=2.4;g.beginPath();g.moveTo(r*.05,-r*1.68);g.quadraticCurveTo(r*.18,-r*1.85,r*.1,-r*1.98);g.stroke();
+    return {img:c,w:S,h:S*1.3,oy:cy/(S*1.3)};
+  })();
   function sow(px,py){
-    for(var i=0;i<22;i++){var a=Math.random()*Math.PI*2,v=3+Math.random()*7;
-      seeds.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,rot:Math.random()*6,vr:(Math.random()-.5)*.3,s:3+Math.random()*4,c:COL[i%4],life:0,b:0});}
+    var n=7+Math.floor(Math.random()*4);
+    for(var i=0;i<n;i++){var a=-Math.PI/2+(Math.random()-.5)*2.4,v=6+Math.random()*9;
+      seeds.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,rot:(Math.random()-.5)*.8,vr:(Math.random()-.5)*.16,s:(22+Math.random()*20)*Math.max(.75,Math.min(1.3,W/1100)),life:0,b:0});}
+    if(seeds.length>70)seeds.splice(0,seeds.length-70);
     if(!running){running=true;requestAnimationFrame(step)}
   }
   function step(){
     ctx.clearRect(0,0,W,Hh);
-    seeds=seeds.filter(function(p){return p.life<260});
+    seeds=seeds.filter(function(p){return p.life<240});
     seeds.forEach(function(p){
-      p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;p.vx*=.99;p.life++;
-      if(p.y>Hh-10&&p.vy>0){p.y=Hh-10;p.vy*=-.45;p.vx*=.7;p.b++;p.vr*=.6}
-      ctx.save();ctx.globalAlpha=Math.max(0,1-p.life/260);ctx.translate(p.x,p.y);ctx.rotate(p.rot);
-      ctx.fillStyle=p.c;ctx.beginPath();ctx.ellipse(0,0,p.s*1.6,p.s,0,0,Math.PI*2);ctx.fill();ctx.restore();
+      p.vy+=.42;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;p.vx*=.992;p.life++;
+      var floor=Hh-p.s*.95;
+      if(p.y>floor&&p.vy>0){p.y=floor;p.vy*=-.42;p.vx*=.75;p.vr=p.vx*.03;p.b++}
+      if(p.x<p.s){p.x=p.s;p.vx*=-.6}if(p.x>W-p.s){p.x=W-p.s;p.vx*=-.6}
+      var pop=p.life<8?p.life/8*1.18:p.life<14?1.18-(p.life-8)/6*.18:1,sq=p.b&&p.y>=floor-1?1.08:1;
+      var w=p.s*2.2*pop,h=w*ONION.h/ONION.w;
+      ctx.save();ctx.globalAlpha=p.life>190?Math.max(0,1-(p.life-190)/50):1;ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.scale(sq,1/sq);
+      ctx.drawImage(ONION.img,-w/2,-h*ONION.oy,w,h);ctx.restore();
     });
     if(seeds.length)requestAnimationFrame(step);else{running=false;ctx.clearRect(0,0,W,Hh)}
   }
