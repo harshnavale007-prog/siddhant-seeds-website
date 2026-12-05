@@ -90,15 +90,10 @@ if(ft){
     bm.parentNode.addEventListener('mouseleave',function(){ls.forEach(function(l){l.style.transform='';l.style.color=''})});}
 }
 
-/* ---- loader (homepage, once per visit) ---- */
-if(!reduce&&document.getElementById('lhero')&&!SS.get('sid-loaded')&&!pt.classList.contains('leave')){
-  SS.set('sid-loaded','1');
-  var ld=document.createElement('div');ld.className='loader';ld.setAttribute('aria-hidden','true');
-  ld.innerHTML='<div class="ld-word">Siddhant</div><div class="ld-num"><b>0</b>%</div><div class="ld-bar"><i></i></div>';
-  document.body.appendChild(ld);
-  var nb=ld.querySelector('b'),bi=ld.querySelector('.ld-bar i'),st=performance.now();
-  (function cnt(t){var p=Math.min(1,(t-st)/1300),e=1-Math.pow(1-p,3);nb.textContent=Math.round(e*100);bi.style.width=(e*100)+'%';
-    if(p<1)requestAnimationFrame(cnt);else{ld.classList.add('done');setTimeout(function(){ld.remove()},900)}})(st);
+/* ---- always open the homepage at the top (no intro screen) ---- */
+if(document.getElementById('lhero')&&!location.hash){
+  try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e){}
+  scrollTo(0,0);addEventListener('pageshow',function(e){if(!e.persisted)scrollTo(0,0)});
 }
 
 /* ---- nav text roll ---- */

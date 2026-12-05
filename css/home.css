@@ -209,3 +209,7 @@
   .lh-h{font-size:clamp(110px,20vw,220px)}
   .rg-card{height:min(52vh,440px)}
 }
+@media (max-width:700px){
+  .lh-top{font-size:12px;letter-spacing:.1em;line-height:1.35}
+  .lh-layer{padding-top:128px}
+}

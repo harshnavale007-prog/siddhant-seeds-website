@@ -274,3 +274,37 @@ html.lang-indic .tv-head h2{font-family:'Noto Sans Devanagari','Noto Sans Kannad
   .tv-who .tv-name{font-size:17px}
   .tv-up{flex-basis:108px}
 }
+
+/* ================= Red / Gawran onion switch ================= */
+@property --c1{syntax:'<color>';inherits:true;initial-value:#0f2a1d}
+@property --c2{syntax:'<color>';inherits:true;initial-value:#2f8f3f}
+.rg-onion{cursor:pointer;transition:--c1 .6s ease,--c2 .6s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+.rg-onion [hidden]{display:none!important}
+.rg-meta .rg-switch{display:inline-flex;gap:2px;padding:3px;background:rgba(0,0,0,.28);text-transform:none;letter-spacing:0;backdrop-filter:none}
+.rg-switch button{font:inherit;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border:0;background:none;color:#fff;padding:6px 13px;border-radius:999px;cursor:pointer;min-height:32px;transition:background .25s,color .25s}
+.rg-switch button[aria-pressed="true"]{background:#fff;color:var(--fx-night)}
+.rg-switch button:focus-visible{outline:2px solid var(--fx-lime);outline-offset:2px}
+.rg-go{position:relative;z-index:2;align-self:flex-start;margin-top:12px;color:#fff;font-weight:700;text-decoration:none;border-bottom:2px solid var(--fx-lime);padding-bottom:2px}
+.rg-go:hover{color:var(--fx-lime)}
+.rg-onion.flip .rg-name,.rg-onion.flip .rg-txt,.rg-onion.flip .rg-go{animation:rgFlip .55s cubic-bezier(.2,.8,.2,1)}
+.rg-onion.flip .rg-txt{animation-delay:.05s}.rg-onion.flip .rg-go{animation-delay:.1s}
+.rg-onion.flip .rg-pic{animation:rgPic .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes rgFlip{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes rgPic{from{opacity:0;transform:rotate(24deg) scale(.7) translateY(30px)}to{opacity:1;transform:rotate(6deg) translateZ(40px)}}
+
+.on-switch{position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px);z-index:6;display:inline-grid;grid-template-columns:1fr 1fr;min-width:min(420px,100%);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px;margin:0 0 28px;box-shadow:var(--shadow)}
+.on-switch button{position:relative;z-index:1;font:inherit;font-family:var(--font-display);font-weight:700;font-size:16px;border:0;background:none;color:var(--green-900);padding:12px 22px;border-radius:999px;cursor:pointer;min-height:46px;transition:color .35s}
+.on-switch button[aria-pressed="true"]{color:#fff}
+.on-switch i{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:linear-gradient(90deg,#7a1f4a,#c9487f);transition:transform .45s cubic-bezier(.2,.8,.2,1),background .45s;pointer-events:none}
+.on-switch[data-m="gawran"] i{transform:translateX(100%);background:linear-gradient(90deg,#5b2d1a,#b86a4a)}
+.on-group.on-in{animation:onIn .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes onIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (max-width:700px){.on-switch{display:grid;width:100%;top:calc(env(safe-area-inset-top,0px) + 74px)}.on-switch button{font-size:15px;padding:10px 12px}}
+@media (prefers-reduced-motion:reduce){.rg-onion.flip *,.on-group.on-in{animation:none!important}.on-switch i{transition:none}}
+
+.rg-onion .rg-meta{position:relative;z-index:3}
+.rg-onion .rg-pic{z-index:1}
+@media (max-width:700px){
+  .rg-switch button{font-size:12px;padding:5px 10px}
+  .rg-onion .rg-img{top:auto;bottom:34%;height:40%;max-width:44%}
+}

@@ -82,12 +82,16 @@
       <div class="rg-count"><b id="rgNow">01</b><span>/ 06</span></div>
     </div>
     <div class="rg-track" id="rgTrack">
-      <a class="rg-card" href="onion.html" style="--c1:#7a1f4a;--c2:#c9487f" data-cursor="Open">
-        <div class="rg-meta"><span class="rg-n">5 varieties</span><span class="rg-k">Red and Gawran</span></div>
+      <div class="rg-card rg-onion" data-mode="red" data-href="onion.html" style="--c1:#7a1f4a;--c2:#c9487f" data-cursor="Open">
+        <div class="rg-meta"><span class="rg-n">3 varieties</span><span class="rg-switch" role="group" aria-label="Onion type"><button type="button" data-m="red" aria-pressed="true">Red onion</button><button type="button" data-m="gawran" aria-pressed="false">Gawran onion</button></span></div>
         <h3 class="rg-name">Onion</h3>
-        <p>Superstar, Export Star, Megastar, Vardhan and Pinkstar, bred for both the market season and storage.</p>
-        <img class="rg-img" src="images/products/pink-star.png" alt="Pinkstar onion seed pack" loading="lazy">
-      </a>
+        <p class="rg-txt" data-m="red">Superstar, Export Star and Megastar: red onion for the market season.</p>
+        <p class="rg-txt" data-m="gawran" hidden>Vardhan, Pinkstar and Megastar: Gawran onion for the rabi season and storage.</p>
+        <a class="rg-go" data-m="red" href="onion.html#red">Explore red onion &rarr;</a>
+        <a class="rg-go" data-m="gawran" href="onion.html#gawran" hidden>Explore Gawran onion &rarr;</a>
+        <svg class="rg-img rg-svg rg-pic" data-m="red" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="38" rx="20" ry="18" fill="#b8264f"/><ellipse cx="32" cy="38" rx="11" ry="18" fill="#d9466e" opacity=".8"/><path d="M32 20c-1-8 2-13 6-16" stroke="#7ac36a" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M26 56c-2 2-5 3-7 3M38 56c2 2 5 3 7 3" stroke="#f3e3b0" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <img class="rg-img rg-pic" data-m="gawran" src="images/products/pink-star.png" alt="Pinkstar Gawran onion seed pack" loading="lazy" hidden>
+      </div>
       <a class="rg-card" href="wheat.html" style="--c1:#7a5208;--c2:#d79b1c" data-cursor="Open">
         <div class="rg-meta"><span class="rg-n">5 varieties</span><span class="rg-k">Rabi</span></div>
         <h3 class="rg-name">Wheat</h3>
@@ -226,5 +230,6 @@
 <script src="js/fx.js"></script>
 <script src="js/home.js"></script>
 <script src="js/videos.js"></script>
+<script src="js/onion.js"></script>
 </body>
 </html>
