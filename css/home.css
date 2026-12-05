@@ -213,3 +213,15 @@
   .lh-top{font-size:12px;letter-spacing:.1em;line-height:1.35}
   .lh-layer{padding-top:128px}
 }
+/* keep the top line clear of the giant lettering on tablets and desktops */
+@media (min-width:701px){
+  .lh-layer{align-items:flex-start;padding-top:calc(clamp(28px,4vh,40px) + 52px)}
+  .lh-h{font-size:clamp(96px,min(19vw,31vh),300px)}
+}
+/* the hero is a <section>; drop the site-wide section padding so the top line sits at the top */
+.lhero{padding:0}
+@media (min-width:701px){
+  .lh-layer{padding-top:calc(clamp(28px,4vh,40px) + 60px)}
+  .lh-h{font-size:clamp(96px,min(18vw,28vh),290px)}
+}
+@media (max-width:700px){.lh-layer{padding-top:86px}}
