@@ -1,0 +1,20 @@
+{
+ "name": "Siddhant Seeds",
+ "short_name": "Siddhant",
+ "icons": [
+  {
+   "src": "/images/favicon-96.png",
+   "sizes": "96x96",
+   "type": "image/png"
+  },
+  {
+   "src": "/images/favicon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  }
+ ],
+ "theme_color": "#0f2a1d",
+ "background_color": "#ffffff",
+ "display": "browser",
+ "start_url": "/"
+}
